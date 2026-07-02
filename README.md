@@ -16,10 +16,14 @@ pnpm build
 
 ```text
 VITE_API_BASE_URL=
+VITE_API_PROXY_TARGET=http://localhost:8080
 ```
 
-本地开发通过 Vite 代理把 `/api` 转发到 `http://localhost:8080`，避免浏览器跨域预检被后端拦截。
-如后端服务端口或网关地址不同，修改 `vite.config.ts` 中的 `server.proxy['/api'].target`。
+`VITE_API_BASE_URL` 控制浏览器侧请求前缀。默认留空，接口请求会访问当前前端源下的 `/api/...`。
+
+`VITE_API_PROXY_TARGET` 控制 Vite 开发代理目标。本地开发时 Vite 会把 `/api` 转发到该地址，默认是 `http://localhost:8080`，避免浏览器跨域预检被后端拦截。
+
+如果后端服务端口或网关地址不同，优先修改 `.env.local` 中的 `VITE_API_PROXY_TARGET`，不要直接改 `vite.config.ts`。
 
 ## 当前进度
 

@@ -37,6 +37,16 @@ export const routes: RouteRecordRaw[] = [
         },
       },
       {
+        path: 'admin/kb/spaces',
+        name: 'KnowledgeBaseList',
+        component: () => import('@/views/kb/KnowledgeBaseList.vue'),
+        meta: {
+          title: '知识库管理',
+          requiresAuth: true,
+          permission: 'kb:manage',
+        },
+      },
+      {
         path: 'admin/kb/documents',
         name: 'DocumentList',
         component: () => import('@/views/document/DocumentList.vue'),
@@ -104,6 +114,16 @@ export const routes: RouteRecordRaw[] = [
           title: 'Badcase 管理',
           requiresAuth: true,
           permission: 'eval:manage',
+        },
+      },
+      {
+        path: 'admin/audit/logs',
+        name: 'AuditLogList',
+        component: () => import('@/views/audit/AuditLogList.vue'),
+        meta: {
+          title: '审计日志',
+          requiresAuth: true,
+          permission: 'audit:read',
         },
       },
     ],

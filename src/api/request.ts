@@ -36,6 +36,10 @@ service.interceptors.request.use((config) => {
 
 service.interceptors.response.use(
   (response) => {
+    if (response.config.responseType === 'blob') {
+      return response.data;
+    }
+
     const body = response.data as ApiResponse<unknown>;
 
     if (body?.code !== undefined && !isSuccessCode(body.code)) {
@@ -43,7 +47,7 @@ service.interceptors.response.use(
       return Promise.reject(body);
     }
 
-    return (body?.code !== undefined ? body.data : body) as AxiosResponse<unknown>;
+    return body?.code !== undefined ? body.data : body;
   },
   (error) => {
     if (error.response?.status === 401) {
