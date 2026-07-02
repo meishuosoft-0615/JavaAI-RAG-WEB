@@ -4,6 +4,8 @@ import { getCurrentUser } from '@/api/auth';
 import type { UserInfo } from '@/types/auth';
 import { getToken, removeToken, setToken } from '@/utils/storage';
 
+let currentUserRequest: Promise<UserInfo> | null = null;
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     token: getToken(),
@@ -24,22 +26,31 @@ export const useAuthStore = defineStore('auth', {
       this.userInfo = userInfo;
     },
     async fetchCurrentUser() {
-      if (!this.token || this.userInfo || this.userLoading) {
+      if (!this.token || this.userInfo) {
         return this.userInfo;
       }
 
-      this.userLoading = true;
-      try {
-        const userInfo = await getCurrentUser();
-        this.userInfo = userInfo;
-        return userInfo;
-      } finally {
-        this.userLoading = false;
+      if (currentUserRequest) {
+        return currentUserRequest;
       }
+
+      this.userLoading = true;
+      currentUserRequest = getCurrentUser()
+        .then((userInfo) => {
+          this.userInfo = userInfo;
+          return userInfo;
+        })
+        .finally(() => {
+          this.userLoading = false;
+          currentUserRequest = null;
+        });
+
+      return currentUserRequest;
     },
     clearAuth() {
       this.token = '';
       this.userInfo = null;
+      currentUserRequest = null;
       removeToken();
     },
     logout() {

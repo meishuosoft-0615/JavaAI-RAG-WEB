@@ -1,8 +1,9 @@
 export type ApiResponse<T> = {
-  code: number;
-  message: string;
-  data: T;
-  requestId: string;
+  code?: number | string;
+  message?: string;
+  msg?: string;
+  data?: T;
+  requestId?: string;
 };
 
 export type PageResult<T> = {

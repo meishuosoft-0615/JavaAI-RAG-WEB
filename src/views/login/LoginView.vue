@@ -14,8 +14,10 @@ const authStore = useAuthStore();
 
 const formRef = ref<FormInstance>();
 const submitting = ref(false);
+const DEFAULT_TENANT_CODE = 'demo';
 
 const form = reactive<LoginPayload>({
+  tenantCode: DEFAULT_TENANT_CODE,
   username: '',
   password: '',
 });
@@ -24,6 +26,15 @@ const rules: FormRules<LoginPayload> = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
 };
+
+function getRedirectPath() {
+  const redirect = route.query.redirect;
+  if (typeof redirect !== 'string' || !redirect.startsWith('/') || redirect.startsWith('/login')) {
+    return '/chat';
+  }
+
+  return redirect;
+}
 
 async function handleSubmit() {
   const formEl = formRef.value;
@@ -39,6 +50,7 @@ async function handleSubmit() {
   submitting.value = true;
   try {
     const result = await login({
+      tenantCode: DEFAULT_TENANT_CODE,
       username: form.username.trim(),
       password: form.password,
     });
@@ -47,12 +59,15 @@ async function handleSubmit() {
     if (result.userInfo) {
       authStore.setUserInfo(result.userInfo);
     } else {
-      await authStore.fetchCurrentUser();
+      void authStore.fetchCurrentUser().catch(() => undefined);
     }
 
     ElMessage.success('登录成功');
-    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/';
-    await router.replace(redirect);
+    await router.replace(getRedirectPath());
+  } catch (error) {
+    if (error instanceof Error) {
+      ElMessage.error(error.message);
+    }
   } finally {
     submitting.value = false;
   }

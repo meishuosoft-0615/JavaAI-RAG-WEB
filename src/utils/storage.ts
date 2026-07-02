@@ -5,6 +5,11 @@ export function getToken() {
 }
 
 export function setToken(token: string) {
+  if (!token) {
+    removeToken();
+    return;
+  }
+
   localStorage.setItem(TOKEN_KEY, token);
 }
 

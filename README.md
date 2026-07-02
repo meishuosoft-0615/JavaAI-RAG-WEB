@@ -15,10 +15,11 @@ pnpm build
 本地开发默认读取 `.env.local`：
 
 ```text
-VITE_API_BASE_URL=http://localhost:8080
+VITE_API_BASE_URL=
 ```
 
-如后端服务端口或网关地址不同，修改 `.env.local` 中的 `VITE_API_BASE_URL`。
+本地开发通过 Vite 代理把 `/api` 转发到 `http://localhost:8080`，避免浏览器跨域预检被后端拦截。
+如后端服务端口或网关地址不同，修改 `vite.config.ts` 中的 `server.proxy['/api'].target`。
 
 ## 当前进度
 

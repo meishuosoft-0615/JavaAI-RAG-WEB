@@ -10,8 +10,8 @@ export function setupRouterGuards(router: Router) {
     const title = typeof to.meta.title === 'string' ? to.meta.title : '企业 RAG 智能知识库平台';
     document.title = `${title} - 企业 RAG 智能知识库平台`;
 
-    if (to.path === '/login') {
-      return authStore.isLoggedIn ? { path: '/' } : true;
+    if (to.meta.public) {
+      return to.path === '/login' && authStore.isLoggedIn ? { path: '/chat' } : true;
     }
 
     if (to.meta.requiresAuth && !authStore.isLoggedIn) {
@@ -23,7 +23,7 @@ export function setupRouterGuards(router: Router) {
       };
     }
 
-    if (to.meta.requiresAuth) {
+    if (to.meta.requiresAuth && to.meta.permission) {
       try {
         await authStore.fetchCurrentUser();
       } catch {
@@ -35,10 +35,12 @@ export function setupRouterGuards(router: Router) {
           },
         };
       }
+    } else if (to.meta.requiresAuth && !authStore.userInfo) {
+      void authStore.fetchCurrentUser().catch(() => undefined);
     }
 
-    if (!hasPermission(to.meta.permission)) {
-      return { path: '/' };
+    if (to.meta.permission && !hasPermission(to.meta.permission)) {
+      return { path: '/403' };
     }
 
     return true;

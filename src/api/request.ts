@@ -13,6 +13,12 @@ type RequestClient = {
   delete<T>(url: string, config?: AxiosRequestConfig): Promise<T>;
 };
 
+const SUCCESS_CODES = ['0', '200'];
+
+function isSuccessCode(code: number | string) {
+  return SUCCESS_CODES.includes(String(code));
+}
+
 const service = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   timeout: 30000,
@@ -32,12 +38,12 @@ service.interceptors.response.use(
   (response) => {
     const body = response.data as ApiResponse<unknown>;
 
-    if (typeof body?.code === 'number' && body.code !== 0) {
-      ElMessage.error(body.message || '请求失败');
+    if (body?.code !== undefined && !isSuccessCode(body.code)) {
+      ElMessage.error(body.message || body.msg || '请求失败');
       return Promise.reject(body);
     }
 
-    return (typeof body?.code === 'number' ? body.data : body) as AxiosResponse<unknown>;
+    return (body?.code !== undefined ? body.data : body) as AxiosResponse<unknown>;
   },
   (error) => {
     if (error.response?.status === 401) {
