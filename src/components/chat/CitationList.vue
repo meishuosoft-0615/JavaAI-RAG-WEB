@@ -40,31 +40,31 @@ defineEmits<{
   display: grid;
   gap: 5px;
   width: 100%;
-  border: 1px solid #d9e2ef;
+  border: 1px solid var(--ui-border);
   border-radius: 8px;
   padding: 10px 12px;
-  background: #f9fbff;
-  color: #3d4a5f;
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
   cursor: pointer;
   text-align: left;
 }
 
 .citation-card:hover {
-  border-color: #1f6feb;
+  border-color: var(--ui-brand);
 }
 
 .citation-card__title {
-  color: #172033;
+  color: var(--ui-text);
   font-weight: 700;
 }
 
 .citation-card__meta {
-  color: #63718a;
+  color: var(--ui-muted);
   font-size: 12px;
 }
 
 .citation-card__snippet {
-  color: #3d4a5f;
+  color: var(--ui-text);
   line-height: 1.6;
 }
 </style>

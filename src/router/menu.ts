@@ -3,6 +3,7 @@ import {
   Collection,
   DataAnalysis,
   Document,
+  HomeFilled,
   Operation,
   Tickets,
 } from '@element-plus/icons-vue';
@@ -19,6 +20,11 @@ export type AppMenuItem = {
 };
 
 export const appMenus: AppMenuItem[] = [
+  {
+    title: '工作台',
+    path: '/home',
+    icon: HomeFilled,
+  },
   {
     title: '知识问答',
     path: '/chat',

@@ -15,9 +15,18 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: () => import('@/layouts/AppLayout.vue'),
-    redirect: '/chat',
+    redirect: '/home',
     meta: { requiresAuth: true },
     children: [
+      {
+        path: 'home',
+        name: 'Home',
+        component: () => import('@/views/home/HomeView.vue'),
+        meta: {
+          title: '工作台',
+          requiresAuth: true,
+        },
+      },
       {
         path: 'chat',
         name: 'ChatWorkbench',

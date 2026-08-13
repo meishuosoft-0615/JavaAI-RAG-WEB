@@ -13,10 +13,69 @@ body,
 }
 
 body {
-  background: $page-bg;
-  color: $text-primary;
+  background: var(--ui-bg, $page-bg);
+  color: var(--ui-text, $text-primary);
   font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+.app-root {
+  min-height: 100vh;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Keep the established admin pages inside the active visual system. */
+.app-root .audit-log-page__header,
+.app-root .badcase-page__header,
+.app-root .document-list-page__header,
+.app-root .eval-case-page__header,
+.app-root .eval-report-page__header,
+.app-root .eval-run-page__header,
+.app-root .index-task-page__header,
+.app-root .kb-list-page__header {
+  border-color: var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.app-root .audit-log-page__header h2,
+.app-root .badcase-page__header h2,
+.app-root .document-list-page__header h2,
+.app-root .eval-case-page__header h2,
+.app-root .eval-report-page__header h2,
+.app-root .eval-run-page__header h2,
+.app-root .index-task-page__header h2,
+.app-root .kb-list-page__header h2 {
+  color: var(--ui-text);
+}
+
+.app-root .audit-log-page__header p,
+.app-root .badcase-page__header p,
+.app-root .document-list-page__header p,
+.app-root .eval-case-page__header p,
+.app-root .eval-report-page__header p,
+.app-root .eval-run-page__header p,
+.app-root .index-task-page__header p,
+.app-root .kb-list-page__header p,
+.app-root .audit-log-page__pagination,
+.app-root .badcase-page__pagination,
+.app-root .document-list-page__pagination,
+.app-root .eval-case-page__pagination,
+.app-root .eval-run-page__pagination,
+.app-root .index-task-page__pagination,
+.app-root .kb-list-page__pagination {
+  color: var(--ui-muted);
+}
+
+.app-root .el-table {
+  --el-table-border-color: var(--ui-border);
+  --el-table-header-bg-color: var(--ui-surface-muted);
+  --el-table-tr-bg-color: var(--ui-surface);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--ui-brand) 7%, var(--ui-surface));
+  --el-table-text-color: var(--ui-text);
+  --el-table-header-text-color: var(--ui-muted);
 }
 
 a {

@@ -8,7 +8,7 @@ const pageTitle = computed(() => (typeof route.meta.title === 'string' ? route.m
 
 <template>
   <el-breadcrumb v-if="pageTitle" class="app-breadcrumb" separator="/">
-    <el-breadcrumb-item :to="{ path: '/chat' }">首页</el-breadcrumb-item>
+    <el-breadcrumb-item :to="{ path: '/home' }">首页</el-breadcrumb-item>
     <el-breadcrumb-item>{{ pageTitle }}</el-breadcrumb-item>
   </el-breadcrumb>
 </template>

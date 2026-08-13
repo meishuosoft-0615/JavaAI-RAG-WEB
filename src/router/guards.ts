@@ -11,7 +11,7 @@ export function setupRouterGuards(router: Router) {
     document.title = `${title} - 企业 RAG 智能知识库平台`;
 
     if (to.meta.public) {
-      return to.path === '/login' && authStore.isLoggedIn ? { path: '/chat' } : true;
+      return to.path === '/login' && authStore.isLoggedIn ? { path: '/home' } : true;
     }
 
     if (to.meta.requiresAuth && !authStore.isLoggedIn) {

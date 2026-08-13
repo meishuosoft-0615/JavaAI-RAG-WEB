@@ -47,8 +47,8 @@ function handleSend() {
   display: grid;
   gap: 10px;
   padding: 16px 22px 18px;
-  border-top: 1px solid #d9e2ef;
-  background: #ffffff;
+  border-top: 1px solid var(--ui-border);
+  background: var(--ui-surface);
 }
 
 .chat-input__actions {

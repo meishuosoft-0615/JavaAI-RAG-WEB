@@ -4,3 +4,79 @@ $border-color: #d9e2ef;
 $text-primary: #172033;
 $text-secondary: #63718a;
 $brand-color: #1f6feb;
+
+.app-root,
+:root[data-ui-theme='small'] {
+  --ui-bg: #fbf7f2;
+  --ui-surface: #fffdfb;
+  --ui-surface-muted: #f7efe9;
+  --ui-nav: #fffaf6;
+  --ui-nav-text: #7c7186;
+  --ui-nav-active: #30283a;
+  --ui-nav-active-bg: #f1ebff;
+  --ui-brand: #ef7d5d;
+  --ui-brand-strong: #7166e8;
+  --ui-accent: #5abf9c;
+  --ui-success: #5abf9c;
+  --ui-warning: #d99735;
+  --ui-danger: #d85b62;
+  --ui-text: #30283a;
+  --ui-muted: #7c7186;
+  --ui-border: #e9e0dc;
+  --ui-shadow: 0 18px 45px rgb(84 54 73 / 12%);
+  --ui-gradient: linear-gradient(125deg, #ef7d5d, #e66976 45%, #7166e8);
+  --el-color-primary: var(--ui-brand);
+  --el-color-primary-light-3: color-mix(in srgb, var(--ui-brand) 70%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--ui-brand) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--ui-brand) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--ui-brand) 20%, white);
+  --el-color-primary-light-9: color-mix(in srgb, var(--ui-brand) 10%, white);
+  --el-color-primary-dark-2: color-mix(in srgb, var(--ui-brand) 80%, black);
+  --el-border-radius-base: 10px;
+}
+
+.app-root.theme-growth,
+:root[data-ui-theme='growth'] {
+  --ui-bg: #f4f7fb;
+  --ui-surface: #ffffff;
+  --ui-surface-muted: #edf3ff;
+  --ui-nav: #102846;
+  --ui-nav-text: #b1c4d5;
+  --ui-nav-active: #ffffff;
+  --ui-nav-active-bg: rgb(255 255 255 / 13%);
+  --ui-brand: #315bea;
+  --ui-brand-strong: #17365f;
+  --ui-accent: #38c68a;
+  --ui-success: #38a879;
+  --ui-warning: #d99735;
+  --ui-danger: #d85b62;
+  --ui-text: #172b49;
+  --ui-muted: #74859a;
+  --ui-border: #dce5ef;
+  --ui-shadow: 0 15px 35px rgb(32 61 100 / 12%);
+  --ui-gradient: linear-gradient(120deg, #17365f, #245988 62%, #176a68);
+  --el-color-primary: var(--ui-brand);
+}
+
+.app-root.theme-enterprise,
+:root[data-ui-theme='enterprise'] {
+  --ui-bg: #071321;
+  --ui-surface: #0a1928;
+  --ui-surface-muted: #0d2237;
+  --ui-nav: #07111d;
+  --ui-nav-text: #8ca2b8;
+  --ui-nav-active: #ffffff;
+  --ui-nav-active-bg: rgb(64 201 255 / 16%);
+  --ui-brand: #40c9ff;
+  --ui-brand-strong: #1f6feb;
+  --ui-accent: #58c99b;
+  --ui-success: #58c99b;
+  --ui-warning: #f0ad55;
+  --ui-danger: #f27d88;
+  --ui-text: #e6f0fb;
+  --ui-muted: #8ca2b8;
+  --ui-border: #1d354d;
+  --ui-shadow: 0 20px 55px rgb(0 0 0 / 28%);
+  --ui-gradient: linear-gradient(140deg, #071321, #0d2840 58%, #0a3c4d);
+  --el-color-primary: var(--ui-brand);
+}

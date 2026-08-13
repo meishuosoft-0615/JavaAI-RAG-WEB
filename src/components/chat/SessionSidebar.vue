@@ -46,8 +46,8 @@ defineEmits<{
 <style scoped lang="scss">
 .session-sidebar {
   min-height: 0;
-  border-right: 1px solid #d9e2ef;
-  background: #ffffff;
+  border-right: 1px solid var(--ui-border);
+  background: var(--ui-surface);
 }
 
 .session-sidebar__header {
@@ -56,8 +56,8 @@ defineEmits<{
   align-items: center;
   justify-content: space-between;
   padding: 0 12px 0 16px;
-  border-bottom: 1px solid #d9e2ef;
-  color: #172033;
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--ui-text);
   font-weight: 700;
 }
 
@@ -77,7 +77,7 @@ defineEmits<{
   border-radius: 6px;
   padding: 0 10px;
   background: transparent;
-  color: #3d4a5f;
+  color: var(--ui-text);
   cursor: pointer;
   text-align: left;
 
@@ -90,7 +90,7 @@ defineEmits<{
 
 .session-item--active,
 .session-item:hover {
-  background: #eef5ff;
-  color: #1f6feb;
+  background: var(--ui-surface-muted);
+  color: var(--ui-brand);
 }
 </style>

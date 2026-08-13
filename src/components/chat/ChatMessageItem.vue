@@ -68,13 +68,13 @@ defineEmits<{
 
   .chat-message__avatar {
     order: 2;
-    background: #1f6feb;
+    background: var(--ui-brand);
     color: #ffffff;
   }
 
   .chat-message__body {
     max-width: min(720px, 82%);
-    background: #eef5ff;
+    background: var(--ui-surface-muted);
   }
 }
 
@@ -85,16 +85,16 @@ defineEmits<{
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: #edf1f7;
-  color: #3d4a5f;
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
 }
 
 .chat-message__body {
   max-width: min(820px, 88%);
-  border: 1px solid #d9e2ef;
+  border: 1px solid var(--ui-border);
   border-radius: 8px;
   padding: 12px 14px;
-  background: #ffffff;
+  background: var(--ui-surface);
 }
 
 .chat-message__content {
